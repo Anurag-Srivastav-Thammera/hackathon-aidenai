@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Environment variables
+.env
+
+# Analysis results (local output)
+analysis_results.json
+
+# IDEs
+.vscode/
+.idea/
+
+# Backend/Frontend specific
+backend/__pycache__/
+frontend/__pycache__/
+core/__pycache__/

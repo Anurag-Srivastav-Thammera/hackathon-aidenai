@@ -1,0 +1,12 @@
+fastapi
+streamlit
+langchain
+langgraph
+pinecone-client
+cerebras-sdk
+python-dotenv
+uvicorn
+langchain_community
+langchain_core
+langchain_openai
+langchain-cerebras
