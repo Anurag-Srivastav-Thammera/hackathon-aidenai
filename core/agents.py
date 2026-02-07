@@ -119,3 +119,19 @@ def get_risk_agent():
     ]).partial(format_instructions=parser.get_format_instructions())
 
     return prompt | get_llm() | parser
+
+# 4. Q&A Agent
+def get_qa_agent():
+    """
+    Returns a chain that answers questions based on document context.
+    """
+    prompt = ChatPromptTemplate.from_messages([
+        ("system",
+         "You are an intelligent assistant answering questions based on the provided document context. "
+         "If the answer is not in the context, say that you don't know. Do not make up facts."
+        ),
+        ("human",
+         "Context:\n{document_context}\n\nQuestion: {question}"
+        )
+    ])
+    return prompt | get_llm()

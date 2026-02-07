@@ -1,6 +1,7 @@
 from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 import uvicorn
 import sys
 import os
@@ -34,6 +35,22 @@ async def process_document(file: UploadFile = File(...)):
         result = orchestrator.process_document(text)
         
         return JSONResponse(content=result)
+    except Exception as e:
+        return JSONResponse(content={"error": str(e)}, status_code=500)
+
+class QuestionRequest(BaseModel):
+    document_text: str
+    question: str
+
+@app.post("/ask/")
+async def ask_question(request: QuestionRequest):
+    """
+    Answers a question based on the provided document text.
+    """
+    try:
+        orchestrator = Orchestrator()
+        answer = orchestrator.ask_question(request.document_text, request.question)
+        return JSONResponse(content={"answer": answer})
     except Exception as e:
         return JSONResponse(content={"error": str(e)}, status_code=500)
 

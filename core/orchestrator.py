@@ -122,3 +122,18 @@ class Orchestrator:
             "action_items": final_state.get("action_items", {}).get("actions", []),
             "risks_and_issues": final_state.get("risks_and_issues", {})
         }
+
+    def ask_question(self, document_text: str, question: str):
+        """
+        Answers a specific question based on the full document text.
+        """
+        from .agents import get_qa_agent
+        qa_agent = get_qa_agent()
+        
+        # In a larger system, we'd use RAG here. 
+        # For now, we pass the full text if it's within limits or a summary.
+        response = qa_agent.invoke({
+            "document_context": document_text,
+            "question": question
+        })
+        return response.content

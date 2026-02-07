@@ -71,6 +71,39 @@ if uploaded_file is not None:
                 else:
                     st.write("No risks or open issues found.")
 
+                # --- NEW Q&A SECTION ---
+                st.write("---")
+                st.subheader("💬 Ask Your Document")
+                st.write("Have a specific question? Ask our AI agents below.")
+                
+                user_question = st.text_input("Enter your question here:", placeholder="e.g., What is the launch date? Who is David?")
+                
+                if user_question:
+                    with st.spinner("Analyzing document to find your answer..."):
+                        try:
+                            # We send the original text or summary as context
+                            # For better performance on long docs, we'd use RAG here.
+                            # For the hackathon MVP, we use the uploaded file text.
+                            uploaded_file.seek(0)
+                            full_text = uploaded_file.read().decode("utf-8")
+                            
+                            ask_url = "http://127.0.0.1:8000/ask/"
+                            payload = {
+                                "document_text": full_text,
+                                "question": user_question
+                            }
+                            qa_response = requests.post(ask_url, json=payload, timeout=60)
+                            
+                            if qa_response.status_code == 200:
+                                answer = qa_response.json().get("answer")
+                                st.success("Found an answer!")
+                                st.info(f"**Answer:** {answer}")
+                            else:
+                                st.error(f"Error getting answer: {qa_response.text}")
+                                
+                        except Exception as e:
+                            st.error(f"Failed to connect to Q&A service: {e}")
+
             else:
                 st.error(f"An error occurred: {response.text}")
 
